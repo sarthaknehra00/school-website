@@ -23,9 +23,7 @@
     <!-- AOS Animation Library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -54,6 +52,7 @@
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About Our School</a>
                 <a href="#facilities" class="nav-link">What We Offer</a>
+                <a href="#team" class="nav-link">Our Team</a>
                 <a href="#programs" class="nav-link">School Programs</a>
                 <a href="#testimonials" class="nav-link">Parent Stories</a>
                 <a href="#contact" class="nav-link">Contact</a>
@@ -573,6 +572,173 @@
     </section>
 
     <!-- ============================================ -->
+    <!-- EXPERT TEAM SECTION -->
+    <!-- ============================================ -->
+    <section id="team" class="team-section">
+        <div class="team-bg-glow"></div>
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-label center">
+                    <span class="label-line team-line"></span>
+                    <span>Our Expert Team</span>
+                    <span class="label-line team-line"></span>
+                </div>
+                <h2 class="section-title">Meet Our <span class="team-text-gradient">Expert Team</span></h2>
+                <p class="section-desc">Trusted Specialists Dedicated to Better Health &amp; Development</p>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="team-trust-badges" data-aos="fade-up" data-aos-delay="100">
+                <div class="trust-badge-item">
+                    <i class="fas fa-award"></i>
+                    <span>10+ Years Experience</span>
+                </div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-user-check"></i>
+                    <span>5000+ Patients Helped</span>
+                </div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certified Specialists</span>
+                </div>
+                <div class="trust-badge-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Compassionate Care</span>
+                </div>
+            </div>
+
+            <!-- Team Cards Grid -->
+            <div class="team-cards-grid">
+                <!-- Dr. Murli Singh -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card-inner">
+                        <div class="team-card-gold-accent"></div>
+                        <div class="team-photo-wrapper">
+                            <div class="team-photo" id="teamPhoto1">
+                                <img src="images/dr-murli.jpg" alt="Dr. Murli Singh - Senior Speech Therapist & Audiologist">
+                            </div>
+                            <div class="team-photo-ring"></div>
+                            <div class="team-specialty-badge">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                        </div>
+                        <div class="team-card-content">
+                            <h3 class="team-name">Dr. Murli Singh</h3>
+                            <div class="team-title-wrapper">
+                                <span class="team-title">Senior Speech Therapist &amp; Audiologist</span>
+                                <span class="team-designation">HOD Speech Therapy &amp; Audiology</span>
+                            </div>
+                            <div class="team-gold-divider"></div>
+                            <p class="team-bio">Expert in speech delay, stammering, voice disorders, hearing loss, aphasia, cerebral palsy, stroke rehab, hearing aid fitting, and language development.</p>
+                            <div class="team-specialties">
+                                <span class="team-specialty-tag">Speech Delay</span>
+                                <span class="team-specialty-tag">Stammering</span>
+                                <span class="team-specialty-tag">Voice Disorders</span>
+                                <span class="team-specialty-tag">Hearing Loss</span>
+                                <span class="team-specialty-tag">Stroke Rehab</span>
+                            </div>
+                            <div class="team-card-buttons">
+                                <a href="#contact" class="team-btn team-btn-primary" id="bookDrMurli">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Book Consultation
+                                </a>
+                                <button class="team-btn team-btn-outline" onclick="this.closest('.team-card').classList.toggle('expanded')">
+                                    <i class="fas fa-info-circle"></i>
+                                    Know More
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Charu Arora -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card-inner">
+                        <div class="team-card-gold-accent"></div>
+                        <div class="team-photo-wrapper">
+                            <div class="team-photo" id="teamPhoto2">
+                                <img src="images/dr-charu.jpg" alt="Dr. Charu Arora - Senior Occupational Therapist">
+                            </div>
+                            <div class="team-photo-ring"></div>
+                            <div class="team-specialty-badge">
+                                <i class="fas fa-hands"></i>
+                            </div>
+                        </div>
+                        <div class="team-card-content">
+                            <h3 class="team-name">Dr. Charu Arora</h3>
+                            <div class="team-title-wrapper">
+                                <span class="team-title">Senior Occupational Therapist</span>
+                                <span class="team-designation">Pediatric &amp; Adult Specialist</span>
+                            </div>
+                            <div class="team-gold-divider"></div>
+                            <p class="team-bio">Specialist in autism, ADHD, sensory integration, motor skills, developmental delays, pediatric &amp; adult occupational therapy.</p>
+                            <div class="team-specialties">
+                                <span class="team-specialty-tag">Autism</span>
+                                <span class="team-specialty-tag">ADHD</span>
+                                <span class="team-specialty-tag">Sensory Integration</span>
+                                <span class="team-specialty-tag">Motor Skills</span>
+                                <span class="team-specialty-tag">Dev. Delays</span>
+                            </div>
+                            <div class="team-card-buttons">
+                                <a href="#contact" class="team-btn team-btn-primary" id="bookDrCharu">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Book Consultation
+                                </a>
+                                <button class="team-btn team-btn-outline" onclick="this.closest('.team-card').classList.toggle('expanded')">
+                                    <i class="fas fa-info-circle"></i>
+                                    Know More
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. H. N. Garg -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card-inner">
+                        <div class="team-card-gold-accent"></div>
+                        <div class="team-photo-wrapper">
+                            <div class="team-photo" id="teamPhoto3">
+                                <img src="images/dr-garg.jpg" alt="Dr. H. N. Garg - Senior Regenerative Medicine Specialist">
+                            </div>
+                            <div class="team-photo-ring"></div>
+                            <div class="team-specialty-badge">
+                                <i class="fas fa-dna"></i>
+                            </div>
+                        </div>
+                        <div class="team-card-content">
+                            <h3 class="team-name">Dr. H. N. Garg</h3>
+                            <div class="team-title-wrapper">
+                                <span class="team-title">Senior Regenerative Medicine Specialist</span>
+                                <span class="team-designation">Advanced Therapies &amp; Wellness</span>
+                            </div>
+                            <div class="team-gold-divider"></div>
+                            <p class="team-bio">Expert in RTMS, ozone therapy, laser therapy, hydrogen therapy, microbiome testing, cellular healing, neurological recovery, and wellness optimization.</p>
+                            <div class="team-specialties">
+                                <span class="team-specialty-tag">RTMS</span>
+                                <span class="team-specialty-tag">Ozone Therapy</span>
+                                <span class="team-specialty-tag">Laser Therapy</span>
+                                <span class="team-specialty-tag">Cellular Healing</span>
+                                <span class="team-specialty-tag">Neuro Recovery</span>
+                            </div>
+                            <div class="team-card-buttons">
+                                <a href="#contact" class="team-btn team-btn-primary" id="bookDrGarg">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Book Consultation
+                                </a>
+                                <button class="team-btn team-btn-outline" onclick="this.closest('.team-card').classList.toggle('expanded')">
+                                    <i class="fas fa-info-circle"></i>
+                                    Know More
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
     <!-- PROGRAMS / SCHOOL LIFE SECTION -->
     <!-- ============================================ -->
     <section id="programs" class="programs">
@@ -895,7 +1061,7 @@
                     education, nutrition, and love come together — every single school day. Admissions are open.
                 </p>
                 <div class="cta-buttons">
-                    <a href="tel:9891242568" class="btn btn-white">
+                    <a href="tel:8796958310" class="btn btn-white">
                         <i class="fas fa-phone-alt"></i>
                         Call Us Now
                     </a>
@@ -947,6 +1113,7 @@
                         <div>
                             <h4>Call Us</h4>
                             <p>
+                                <a href="tel:8796958310">+91 87969 58310</a><br>
                                 <a href="tel:9891242568">+91 98912 42568</a><br>
                                 <a href="tel:9313416228">+91 93134 16228</a>
                             </p>
@@ -975,7 +1142,7 @@
                     <!-- Google Maps -->
                     <div class="contact-map">
                         <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.5!2d77.32!3d28.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDQwJzEyLjAiTiA3N8KwMTknMTIuMCJF!5e0!3m2!1sen!2sin!4v1234567890" 
+                            src="https://maps.google.com/maps?q=277,+Gagan+Vihar,+Krishna+Nagar,+Delhi,+110051&t=&z=16&ie=UTF8&iwloc=&output=embed" 
                             width="100%" 
                             height="220" 
                             style="border:0; border-radius: 16px;" 
@@ -989,7 +1156,7 @@
                 <div class="contact-form-wrapper" data-aos="fade-left">
                     <form id="enquiryForm" class="contact-form">
                         <h3>Admission / General Inquiry</h3>
-                        <p class="form-subtitle">We'll get back to you within 24 hours via call or email</p>
+                        <p class="form-subtitle">We'll respond on WhatsApp within minutes</p>
                         <div class="form-group">
                             <label for="parentName">Parent's Name *</label>
                             <input type="text" id="parentName" name="parentName" placeholder="Enter your full name" required>
@@ -1011,16 +1178,16 @@
                             <textarea id="message" name="message" rows="4" placeholder="Tell us about your child — their age, current challenges, what kind of support you're looking for..."></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Inquiry
+                            <i class="fab fa-whatsapp"></i>
+                            Send via WhatsApp
                         </button>
                         <div id="formSuccess" class="form-success hidden">
                             <i class="fas fa-check-circle"></i>
-                            <span>Thank you! We've received your inquiry and will contact you soon.</span>
+                            <span>Opening WhatsApp with your inquiry — just tap Send!</span>
                         </div>
                         <div id="formError" class="form-error hidden">
                             <i class="fas fa-exclamation-circle"></i>
-                            <span>Something went wrong. Please call us directly or email dr.inclusivecare@outlook.com</span>
+                            <span>Something went wrong. Please call us directly at +91 87969 58310</span>
                         </div>
                     </form>
                 </div>
@@ -1090,6 +1257,7 @@
                     <div class="footer-contact-item">
                         <i class="fas fa-phone-alt"></i>
                         <span>
+                            <a href="tel:8796958310">+91 87969 58310</a><br>
                             <a href="tel:9891242568">+91 98912 42568</a><br>
                             <a href="tel:9313416228">+91 93134 16228</a>
                         </span>
@@ -1113,7 +1281,7 @@
     <!-- FLOATING BUTTONS -->
     <!-- ============================================ -->
     <!-- WhatsApp Button -->
-    <a href="https://wa.me/919891242568?text=Hi%2C%20I%20want%20to%20know%20about%20admission%20at%20Global%20Autism%20Learning%20School" 
+    <a href="https://wa.me/918796958310?text=Hi%2C%20I%20want%20to%20know%20about%20admission%20at%20Global%20Autism%20Learning%20School" 
        class="floating-btn whatsapp-btn" 
        target="_blank" 
        rel="noopener noreferrer"
@@ -1124,7 +1292,7 @@
     </a>
 
     <!-- Sticky Call Button -->
-    <a href="tel:9891242568" 
+    <a href="tel:8796958310" 
        class="floating-btn call-btn" 
        aria-label="Call us"
        id="callBtn">
@@ -1180,6 +1348,6 @@
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=2.1"></script>
 </body>
 </html>

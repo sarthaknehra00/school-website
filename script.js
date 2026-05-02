@@ -22,22 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
         disable: window.innerWidth < 768 ? 'phone' : false
     });
 
-    // ---- INITIALIZE EMAILJS ----
-    // EmailJS is used to send inquiry form emails directly to dr.inclusivecare@outlook.com
-    // To set up: 
-    // 1. Create a free account at https://www.emailjs.com
-    // 2. Add an email service (connect your Outlook/Gmail)
-    // 3. Create an email template with variables: {{parentName}}, {{parentEmail}}, {{phone}}, {{childAge}}, {{message}}
-    // 4. Replace the IDs below with your actual EmailJS credentials
-    const EMAILJS_PUBLIC_KEY = 'aLnN8eBRTlCsdkVld';
-    const EMAILJS_SERVICE_ID = 'service_uk3lott';
-    const EMAILJS_TEMPLATE_ID = 'template_e5rlg5q';
-
-    try {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-    } catch (e) {
-        console.log('EmailJS not initialized - using mailto fallback');
-    }
+    // ---- WHATSAPP NUMBER ----
+    const WHATSAPP_NUMBER = '918796958310';
 
     // ---- NAVBAR ----
     const navbar = document.getElementById('navbar');
@@ -292,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // ---- INQUIRY FORM (with EmailJS) ----
+    // ---- INQUIRY FORM (sends to WhatsApp) ----
     const enquiryForm = document.getElementById('enquiryForm');
     if (enquiryForm) {
         enquiryForm.addEventListener('submit', (e) => {
@@ -317,68 +303,45 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
             
-            // Prepare email data
-            const templateParams = {
-                parentName: parentName,
-                parentEmail: parentEmail || 'Not provided',
-                phone: phone,
-                childAge: childAge || 'Not provided',
-                message: message || 'No message provided',
-                to_email: 'dr.inclusivecare@outlook.com'
-            };
+            // Build WhatsApp message
+            const waMessage = buildWhatsAppMessage({
+                parentName,
+                parentEmail,
+                phone,
+                childAge,
+                message,
+                source: 'Admission / General Inquiry Form'
+            });
 
-            // Check if EmailJS is properly configured
-            if (EMAILJS_PUBLIC_KEY !== 'YOUR_EMAILJS_PUBLIC_KEY' && typeof emailjs !== 'undefined') {
-                // Send via EmailJS
-                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-                    .then(() => {
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry';
-                        formSuccess.classList.remove('hidden');
-                        enquiryForm.reset();
-                        
-                        setTimeout(() => {
-                            formSuccess.classList.add('hidden');
-                        }, 6000);
-                    })
-                    .catch((error) => {
-                        console.error('EmailJS Error:', error);
-                        // Fallback to mailto
-                        sendViaMailto(parentName, parentEmail, phone, childAge, message);
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry';
-                    });
-            } else {
-                // Fallback: Send via mailto (opens email client)
-                sendViaMailto(parentName, parentEmail, phone, childAge, message);
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry';
-                formSuccess.classList.remove('hidden');
-                enquiryForm.reset();
-                
-                setTimeout(() => {
-                    formSuccess.classList.add('hidden');
-                }, 6000);
-            }
+            // Open WhatsApp
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            window.open(waUrl, '_blank');
+
+            // Reset form and show success
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Send via WhatsApp';
+            formSuccess.classList.remove('hidden');
+            enquiryForm.reset();
+            
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 6000);
         });
     }
 
-    // Mailto fallback function
-    function sendViaMailto(name, email, phone, age, msg) {
-        const subject = encodeURIComponent(`School Inquiry from ${name}`);
-        const body = encodeURIComponent(
-            `New Admission / General Inquiry\n` +
-            `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
-            `Parent's Name: ${name}\n` +
-            `Email: ${email || 'Not provided'}\n` +
-            `Phone: ${phone}\n` +
-            `Child's Age: ${age || 'Not provided'}\n\n` +
-            `Message:\n${msg || 'No message provided'}\n\n` +
-            `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-            `Sent from Global Autism Learning School website`
-        );
-        
-        window.open(`mailto:dr.inclusivecare@outlook.com?subject=${subject}&body=${body}`, '_self');
+    // Build WhatsApp message from form data
+    function buildWhatsAppMessage(data) {
+        let msg = `📋 *New Inquiry — Global Autism Learning School*\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━━\n\n`;
+        msg += `👤 *Parent's Name:* ${data.parentName}\n`;
+        if (data.parentEmail) msg += `📧 *Email:* ${data.parentEmail}\n`;
+        msg += `📞 *Phone:* ${data.phone}\n`;
+        if (data.childAge) msg += `👶 *Child's Age:* ${data.childAge}\n`;
+        if (data.message) msg += `\n💬 *Message:*\n${data.message}\n`;
+        msg += `\n━━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `📌 *Source:* ${data.source}\n`;
+        msg += `🌐 Sent from the school website`;
+        return msg;
     }
 
     // ---- ADMISSION MODAL ----
@@ -403,9 +366,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (admissionForm) {
         admissionForm.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            // Get modal form values
+            const inputs = admissionForm.querySelectorAll('input, textarea');
+            const parentName = inputs[0]?.value?.trim() || '';
+            const phone = inputs[1]?.value?.trim() || '';
+            const childName = inputs[2]?.value?.trim() || '';
+            const childAge = inputs[3]?.value?.trim() || '';
+            const concerns = inputs[4]?.value?.trim() || '';
+
+            // Build WhatsApp message
+            let msg = `📋 *Admission Inquiry — Global Autism Learning School*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            msg += `👤 *Parent's Name:* ${parentName}\n`;
+            msg += `📞 *Phone:* ${phone}\n`;
+            if (childName) msg += `👶 *Child's Name:* ${childName}\n`;
+            if (childAge) msg += `🎂 *Child's Age:* ${childAge}\n`;
+            if (concerns) msg += `\n💬 *Concerns/Requirements:*\n${concerns}\n`;
+            msg += `\n━━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `📌 *Source:* Admission Modal\n`;
+            msg += `🌐 Sent from the school website`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank');
+
             admissionModal.classList.remove('active');
             document.body.classList.remove('no-scroll');
-            showToast('Thank you! We will contact you shortly.');
+            showToast('Opening WhatsApp — your inquiry is ready to send!');
             admissionForm.reset();
         });
     }
